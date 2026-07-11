@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webinar Hibrid Pemerkasaan OSHWA Kendiri 2026 — Zon Sarawak</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --navy-deep:#050b18;
+    --navy:#0a1730;
+    --navy-mid:#13284d;
+    --blue:#2f7fd6;
+    --gold:#f0b429;
+    --gold-light:#ffd873;
+    --ice:#eaf2ff;
+  }
+  html{-webkit-text-size-adjust:100%;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(47,127,214,0.25), transparent 55%),
+      linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 45%, var(--navy-mid) 100%);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:clamp(12px,4vw,40px) 12px;
+  }
+  .poster{
+    width:100%;
+    max-width:520px;
+    background:linear-gradient(180deg,#081020,#0c1a35 40%,#0a1730 100%);
+    border:2px solid rgba(240,180,41,0.5);
+    border-radius:18px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 20px 60px rgba(0,0,0,0.55);
+    transition:max-width .2s ease;
+  }
+
+  /* ===== Tablet / Desktop: switch to two-column layout ===== */
+  @media (min-width:860px){
+    .poster{
+      max-width:1040px;
+      display:grid;
+      grid-template-columns:1.15fr 0.85fr;
+      grid-template-areas:
+        "header  header"
+        "main    side";
+      align-items:start;
+    }
+    .header{grid-area:header;}
+    .main-col{grid-area:main;}
+    .side-col{
+      grid-area:side;
+      padding:0 28px 28px 0;
+      position:sticky;
+      top:0;
+      align-self:start;
+    }
+    .titles{padding-top:10px;}
+    .info-row{flex-wrap:wrap;}
+  }
+  .poster::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:28px 28px;
+    pointer-events:none;
+    opacity:0.5;
+  }
+  .header{
+    background:#f4f6fa;
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    z-index:2;
+    border-bottom:3px solid var(--gold);
+  }
+  .collab-text{
+    text-align:center;
+    line-height:1.5;
+  }
+  .collab-label{
+    display:block;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:3px;
+    color:#8a8f9a;
+    margin-bottom:2px;
+  }
+  .collab-org{
+    font-size:12.5px;
+    font-weight:800;
+    color:#1c3b7a;
+    letter-spacing:0.3px;
+  }
+  .collab-sep{
+    font-size:11px;
+    font-weight:700;
+    color:var(--gold);
+    margin:0 6px;
+  }
+
+  .hero-photo-wrap{
+    position:relative;
+    z-index:2;
+    padding:0 18px;
+  }
+  .hero-photo{
+    width:100%;
+    display:block;
+    border-radius:0 0 10px 10px;
+  }
+
+  .badge-row{
+    display:flex;justify-content:center;margin:16px 0 6px;position:relative;z-index:2;
+  }
+  .program-badge{
+    background:linear-gradient(180deg,var(--gold-light),var(--gold));
+    color:#1a1200;
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:1px;
+    padding:8px 22px;
+    border-radius:6px;
+    box-shadow:0 4px 14px rgba(240,180,41,0.35);
+  }
+
+  .titles{
+    text-align:center;
+    padding:6px 18px 0;
+    position:relative;
+    z-index:2;
+  }
+  .titles h1{
+    color:#fff;
+    font-size:clamp(19px,4.5vw,24px);
+    letter-spacing:1px;
+    font-weight:800;
+    text-shadow:0 2px 6px rgba(0,0,0,0.4);
+  }
+  .titles .big{
+    font-size:clamp(36px,9vw,54px);
+    font-weight:900;
+    line-height:1;
+    letter-spacing:2px;
+    background:linear-gradient(180deg,#dff0ff,#7fb8ff 60%,#2f7fd6);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 4px 18px rgba(47,127,214,0.5);
+    margin:2px 0;
+  }
+  .titles .kendiri{
+    font-size:clamp(26px,6vw,37px);
+    font-weight:900;
+    letter-spacing:1px;
+    background:linear-gradient(180deg,var(--gold-light),var(--gold));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .zon-banner{
+    display:inline-block;
+    margin-top:6px;
+    background:linear-gradient(90deg,#1a3d78,#2f7fd6,#1a3d78);
+    color:#fff;
+    font-weight:800;
+    font-size:clamp(14px,3vw,17px);
+    letter-spacing:3px;
+    padding:6px 30px;
+    clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);
+  }
+  .tagline{
+    color:var(--ice);
+    font-style:italic;
+    font-size:clamp(12px,2.6vw,13.5px);
+    text-align:center;
+    margin:12px 18px 0;
+    position:relative;
+    z-index:2;
+  }
+
+  .risk-box{
+    margin:12px 18px 0;
+    border:1.5px solid var(--gold);
+    border-radius:10px;
+    padding:10px 14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:rgba(240,180,41,0.06);
+    position:relative;z-index:2;
+  }
+  .risk-box .icon{
+    width:34px;height:34px;flex:none;
+    border-radius:50%;
+    background:var(--blue);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:16px;
+  }
+  .risk-box p{color:#fff;font-size:12.5px;font-weight:600;line-height:1.4;}
+  .risk-box p span{color:var(--gold-light);}
+
+  .info-row{
+    display:flex;
+    justify-content:space-between;
+    gap:6px;
+    padding:16px 18px 4px;
+    position:relative;z-index:2;
+  }
+  .info-item{
+    flex:1;
+    text-align:center;
+    color:#fff;
+  }
+  .info-item .circle{
+    width:52px;height:52px;
+    border-radius:50%;
+    border:2px solid var(--blue);
+    background:rgba(47,127,214,0.12);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 6px;
+    font-size:22px;
+  }
+  .info-item .l1{font-weight:800;font-size:12.5px;}
+  .info-item .l2{font-weight:800;font-size:12.5px;color:var(--gold-light);}
+
+  .saranan{
+    margin:18px 18px 0;
+    position:relative;z-index:2;
+  }
+  .saranan-title{
+    display:inline-block;
+    background:linear-gradient(90deg,var(--gold),var(--gold-light));
+    color:#1a1200;
+    font-weight:800;
+    font-size:14px;
+    letter-spacing:1px;
+    padding:6px 20px;
+    border-radius:4px 4px 0 0;
+  }
+  .saranan-list{
+    border:1.5px solid var(--gold);
+    border-radius:0 10px 10px 10px;
+    padding:12px 14px;
+  }
+  .saranan-list li{
+    list-style:none;
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    color:#fff;
+    font-size:12.5px;
+    font-weight:600;
+    padding:6px 0;
+    border-bottom:1px dashed rgba(255,255,255,0.15);
+  }
+  .saranan-list li:last-child{border-bottom:none;}
+  .saranan-list .dot{
+    width:22px;height:22px;flex:none;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;color:#fff;
+    margin-top:1px;
+  }
+
+  .qr-section{
+    margin:20px 18px;
+    background:#fff;
+    border-radius:14px;
+    padding:18px;
+    text-align:center;
+    position:relative;z-index:2;
+    box-shadow:0 8px 24px rgba(0,0,0,0.35);
+  }
+  .qr-link{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    text-decoration:none;
+    cursor:pointer;
+  }
+  .qr-frame{
+    position:relative;
+    padding:10px;
+    border-radius:10px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .qr-link:hover .qr-frame{
+    transform:scale(1.03);
+    box-shadow:0 0 0 4px rgba(47,127,214,0.25);
+  }
+  .qr-frame::before,.qr-frame::after{
+    content:"";position:absolute;width:22px;height:22px;border-color:#1c3b7a;
+  }
+  #qrcode{margin:0 auto;line-height:0;}
+  #qrcode img, #qrcode canvas{max-width:100%;height:auto;display:block;}
+  .qr-cta{
+    margin-top:10px;
+    background:linear-gradient(90deg,var(--blue),#1a3d78);
+    color:#fff;
+    font-weight:800;
+    font-size:13px;
+    letter-spacing:0.5px;
+    padding:10px 22px;
+    border-radius:30px;
+    box-shadow:0 4px 12px rgba(47,127,214,0.4);
+  }
+  .qr-caption{
+    margin-top:8px;
+    font-size:10.5px;
+    color:#555;
+    font-weight:600;
+  }
+
+  .contact{
+    margin:0 18px 20px;
+    position:relative;z-index:2;
+  }
+  .contact-title{
+    background:linear-gradient(90deg,var(--blue),#1a3d78);
+    color:#fff;
+    font-weight:800;
+    font-size:13px;
+    letter-spacing:1px;
+    padding:8px 16px;
+    border-radius:8px 8px 0 0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .contact-list{
+    border:1.5px solid var(--blue);
+    border-top:none;
+    border-radius:0 0 8px 8px;
+    padding:10px 16px;
+  }
+  .contact-list div{
+    display:flex;
+    justify-content:space-between;
+    color:#fff;
+    font-size:13px;
+    font-weight:600;
+    padding:5px 0;
+  }
+  .contact-list a{color:var(--gold-light);text-decoration:none;font-weight:800;}
+
+  .footer-strip{
+    text-align:center;
+    padding:10px 18px 20px;
+    color:rgba(255,255,255,0.4);
+    font-size:10px;
+    position:relative;z-index:2;
+  }
+
+  @media (max-width:340px){
+    .collab-org{font-size:11px;}
+    .qr-cta{font-size:12px;padding:9px 16px;}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="header">
+    <div class="collab-text">
+      <span class="collab-label">KERJASAMA</span>
+      <span class="collab-org">PERKESO</span>
+      <span class="collab-sep">&amp;</span>
+      <span class="collab-org">JABATAN KESELAMATAN DAN KESIHATAN PEKERJAAN SARAWAK</span>
+    </div>
+  </div>
+
+  <div class="main-col">
+
+    <div class="badge-row">
+      <div class="program-badge">PROGRAM UPSKILLING</div>
+    </div>
+
+    <div class="titles">
+      <h1>WEBINAR HIBRID</h1>
+      <div class="big">PEMERKASAAN</div>
+      <div class="big" style="font-size:clamp(38px,9vw,58px);">OSHWA</div>
+      <div class="kendiri">KENDIRI 2026</div>
+      <div class="zon-banner">ZON SARAWAK</div>
+    </div>
+
+    <p class="tagline">Membudayakan dan Memperkukuhkan Peraturan Kendiri.</p>
+
+    <div class="risk-box">
+      <div class="icon">✔</div>
+      <p>Risiko Dikenalpasti,<br><span>Keselamatan dan Kesihatan Terjamin!</span></p>
+    </div>
+
+    <div class="info-row">
+      <div class="info-item">
+        <div class="circle">📅</div>
+        <div class="l1">05 OGOS 2026</div>
+        <div class="l2">(RABU)</div>
+      </div>
+      <div class="info-item">
+        <div class="circle">🕗</div>
+        <div class="l1">8.00 PAGI –</div>
+        <div class="l2">5.00 PETANG</div>
+      </div>
+      <div class="info-item">
+        <div class="circle">💻</div>
+        <div class="l1">BERTEMPAT</div>
+        <div class="l2">Platform Zoom (dalam talian)</div>
+      </div>
+    </div>
+
+    <div class="saranan">
+      <div class="saranan-title">SARANAN</div>
+      <ul class="saranan-list">
+        <li><span class="dot" style="background:#4caf50;">✓</span>Mencarum PERKESO.</li>
+        <li><span class="dot" style="background:#2f7fd6;">👷</span>OSHC berdaftar dengan JKKP.</li>
+        <li><span class="dot" style="background:#7c4dff;">🛡</span>PATK Tahap 1 di sistem MyKKP.</li>
+        <li><span class="dot" style="background:#ff9800;">💻</span>Peranti bersesuaian untuk sesi praktikal.</li>
+        <li><span class="dot" style="background:#00bcd4;">🎧</span>Penyertaan sesi dalam talian sahaja.</li>
+      </ul>
+    </div>
+
+    <div class="footer-strip">WEBINAR HIBRID PEMERKASAAN OSHWA KENDIRI SARAWAK 2026</div>
+
+  </div>
+
+  <div class="side-col">
+
+    <div class="qr-section">
+      <a class="qr-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdttocs0igvxbFUJ6iqPfpYSO8HPa9G3gl69ngVgoc8_6IXag/viewform" target="_blank" rel="noopener">
+        <div class="qr-frame">
+          <div id="qrcode"></div>
+        </div>
+        <div class="qr-cta">TEKAN UNTUK DAFTAR ➜</div>
+      </a>
+      <div class="qr-caption">Imbas QR atau klik butang di atas untuk ke borang pendaftaran</div>
+    </div>
+
+    <div class="contact">
+      <div class="contact-title">📞 HUBUNGI KAMI:</div>
+      <div class="contact-list">
+        <div><span>Prasad</span><a href="tel:0127644846">012-7644846</a></div>
+        <div><span>Dominic</span><a href="tel:0198684376">019-8684376</a></div>
+        <div><span>Hafizul</span><a href="tel:0168558552">016-8558552</a></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  new QRCode(document.getElementById("qrcode"), {
+    text: "https://docs.google.com/forms/d/e/1FAIpQLSdttocs0igvxbFUJ6iqPfpYSO8HPa9G3gl69ngVgoc8_6IXag/viewform",
+    width: 180,
+    height: 180,
+    colorDark: "#0a1730",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+</script>
+
+</body>
+</html>
